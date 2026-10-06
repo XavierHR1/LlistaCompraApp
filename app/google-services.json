@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "111285363139",
+    "project_id": "llista-de-la-compra-56bb9",
+    "storage_bucket": "llista-de-la-compra-56bb9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:111285363139:android:972fc9d7313535025a5d76",
+        "android_client_info": {
+          "package_name": "org.insbaixcamp.llistadelacompra"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtfFBHbZLyI4YI5k6MiBJ3BSpqqWYd_aU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
