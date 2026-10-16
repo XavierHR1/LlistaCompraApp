@@ -1,4 +1,4 @@
-package com.example.llistacompra.ui
+package org.insbaixcamp.llistadelacompra.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -6,12 +6,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.llistacompra.ui.auth.AuthScreen
-import com.example.llistacompra.ui.auth.AuthViewModel
-import com.example.llistacompra.ui.detail.ListDetailScreen
-import com.example.llistacompra.ui.detail.ListDetailViewModel
-import com.example.llistacompra.ui.lists.ListsScreen
-import com.example.llistacompra.ui.lists.ListsViewModel
+import org.insbaixcamp.llistadelacompra.ui.auth.AuthScreen
+import org.insbaixcamp.llistadelacompra.ui.auth.AuthViewModel
+import org.insbaixcamp.llistadelacompra.ui.detail.ListDetailScreen
+import org.insbaixcamp.llistadelacompra.ui.detail.ListDetailViewModel
+import org.insbaixcamp.llistadelacompra.ui.lists.ListsScreen
+import org.insbaixcamp.llistadelacompra.ui.lists.ListsViewModel
 import com.google.firebase.auth.FirebaseAuth
 
 @Composable

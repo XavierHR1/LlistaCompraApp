@@ -1,12 +1,12 @@
-package com.example.llistacompra.ui.lists
+package org.insbaixcamp.llistadelacompra.ui.lists
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.llistacompra.data.ListRepository
-import com.example.llistacompra.data.model.ShoppingList
+import org.insbaixcamp.llistadelacompra.data.ListRepository
+import org.insbaixcamp.llistadelacompra.data.model.ShoppingList
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn

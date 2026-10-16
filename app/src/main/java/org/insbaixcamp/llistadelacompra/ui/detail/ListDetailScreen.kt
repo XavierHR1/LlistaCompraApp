@@ -1,4 +1,4 @@
-package com.example.llistacompra.ui.detail
+package org.insbaixcamp.llistadelacompra.ui.detail
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,9 +53,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import com.example.llistacompra.data.model.Category
-import com.example.llistacompra.data.model.Product
-import com.example.llistacompra.data.model.ShoppingList
+import org.insbaixcamp.llistadelacompra.data.model.Category
+import org.insbaixcamp.llistadelacompra.data.model.Product
+import org.insbaixcamp.llistadelacompra.data.model.ShoppingList
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

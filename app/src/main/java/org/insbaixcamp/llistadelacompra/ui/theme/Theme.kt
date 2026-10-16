@@ -1,4 +1,4 @@
-package com.example.llistacompra.ui.theme
+package org.insbaixcamp.llistadelacompra.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

@@ -1,4 +1,4 @@
-package com.example.llistacompra
+package org.insbaixcamp.llistadelacompra
 
 import android.app.Application
 

@@ -1,4 +1,4 @@
-package com.example.llistacompra.ui.theme
+package org.insbaixcamp.llistadelacompra.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -1,4 +1,4 @@
-package com.example.llistacompra.ui.detail
+package org.insbaixcamp.llistadelacompra.ui.detail
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -39,13 +39,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.llistacompra.data.AutoCategorizer
-import com.example.llistacompra.data.CatalogItem
-import com.example.llistacompra.data.ProductCatalog
-import com.example.llistacompra.data.model.Category
-import com.example.llistacompra.data.model.Product
-import com.example.llistacompra.data.model.ShoppingList
-import com.example.llistacompra.data.model.Member
+import org.insbaixcamp.llistadelacompra.data.AutoCategorizer
+import org.insbaixcamp.llistadelacompra.data.CatalogItem
+import org.insbaixcamp.llistadelacompra.data.ProductCatalog
+import org.insbaixcamp.llistadelacompra.data.model.Category
+import org.insbaixcamp.llistadelacompra.data.model.Product
+import org.insbaixcamp.llistadelacompra.data.model.ShoppingList
+import org.insbaixcamp.llistadelacompra.data.model.Member
 
 private val categoryEmojis = listOf(
     "\uD83D\uDCE6", "\uD83E\uDD5B", "\uD83E\uDD66", "\uD83E\uDD69", "\uD83C\uDF5E", "\uD83E\uDD64",

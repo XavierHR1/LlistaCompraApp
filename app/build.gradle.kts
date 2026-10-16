@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.llistacompra"
+    namespace = "org.insbaixcamp.llistadelacompra"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.llistacompra"
+        applicationId = "org.insbaixcamp.llistadelacompra"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

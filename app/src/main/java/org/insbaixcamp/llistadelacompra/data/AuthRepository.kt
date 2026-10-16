@@ -1,4 +1,4 @@
-package com.example.llistacompra.data
+package org.insbaixcamp.llistadelacompra.data
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser

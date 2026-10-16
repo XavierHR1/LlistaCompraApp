@@ -1,4 +1,4 @@
-package com.example.llistacompra.ui.detail
+package org.insbaixcamp.llistadelacompra.ui.detail
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -6,21 +6,22 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.llistacompra.data.ListRepository
-import com.example.llistacompra.data.model.Category
-import com.example.llistacompra.data.model.Member
-import com.example.llistacompra.data.model.Product
+import org.insbaixcamp.llistadelacompra.data.ListRepository
+import org.insbaixcamp.llistadelacompra.data.model.Category
+import org.insbaixcamp.llistadelacompra.data.model.Member
+import org.insbaixcamp.llistadelacompra.data.model.Product
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.insbaixcamp.llistadelacompra.data.model.ShoppingList
 
 class ListDetailViewModel(
     private val listId: String,
     private val repo: ListRepository = ListRepository(),
 ) : ViewModel() {
 
-    val list: StateFlow<com.example.llistacompra.data.model.ShoppingList?> = repo.observeList(listId)
+    val list: StateFlow<ShoppingList?> = repo.observeList(listId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val categories: StateFlow<List<Category>> = repo.observeCategories(listId)

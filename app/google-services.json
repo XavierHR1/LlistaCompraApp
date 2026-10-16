@@ -1,26 +1,52 @@
 {
   "project_info": {
-    "project_number": "123456789012",
-    "project_id": "llista-compra-demo",
-    "storage_bucket": "llista-compra-demo.appspot.com"
+    "project_number": "111285363139",
+    "project_id": "llista-de-la-compra-56bb9",
+    "storage_bucket": "llista-de-la-compra-56bb9.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:123456789012:android:0000000000000000000000",
+        "mobilesdk_app_id": "1:111285363139:android:972fc9d7313535025a5d76",
         "android_client_info": {
-          "package_name": "com.example.llistacompra"
+          "package_name": "org.insbaixcamp.llistadelacompra"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "111285363139-fgv0khdtiu60k9d4fiplm1ii1a15tslf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.insbaixcamp.llistadelacompra",
+            "certificate_hash": "71f77c8fcd0b342aebbdb46936fcb745d15f73c1"
+          }
+        },
+        {
+          "client_id": "111285363139-kq64sj45epaa8cf3b19ue6rtdls30hpr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.insbaixcamp.llistadelacompra",
+            "certificate_hash": "75276f3308c04bad71cac84e7049bd35cd2d0f74"
+          }
+        },
+        {
+          "client_id": "111285363139-tq1bdhhgd0r6vflemgnd4k5ucl7bel66.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDUMMYKEYDUMMYKEYDUMMYKEYDUMMYKEY0"
+          "current_key": "AIzaSyDtfFBHbZLyI4YI5k6MiBJ3BSpqqWYd_aU"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "111285363139-tq1bdhhgd0r6vflemgnd4k5ucl7bel66.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

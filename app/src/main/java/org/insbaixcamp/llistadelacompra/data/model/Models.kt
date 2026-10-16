@@ -1,4 +1,4 @@
-package com.example.llistacompra.data.model
+package org.insbaixcamp.llistadelacompra.data.model
 
 data class ShoppingList(
     val id: String = "",

@@ -1,4 +1,4 @@
-package com.example.llistacompra.data
+package org.insbaixcamp.llistadelacompra.data
 
 /**
  * Cataleg de productes habituals amb icona, per afegir-los rapidament.

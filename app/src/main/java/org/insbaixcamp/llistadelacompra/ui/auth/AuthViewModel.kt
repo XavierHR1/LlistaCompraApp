@@ -1,11 +1,11 @@
-package com.example.llistacompra.ui.auth
+package org.insbaixcamp.llistadelacompra.ui.auth
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.llistacompra.data.AuthRepository
+import org.insbaixcamp.llistadelacompra.data.AuthRepository
 import kotlinx.coroutines.launch
 
 class AuthViewModel : ViewModel() {

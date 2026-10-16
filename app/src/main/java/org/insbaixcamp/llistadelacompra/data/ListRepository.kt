@@ -1,9 +1,9 @@
-package com.example.llistacompra.data
+package org.insbaixcamp.llistadelacompra.data
 
-import com.example.llistacompra.data.model.Category
-import com.example.llistacompra.data.model.Member
-import com.example.llistacompra.data.model.Product
-import com.example.llistacompra.data.model.ShoppingList
+import org.insbaixcamp.llistadelacompra.data.model.Category
+import org.insbaixcamp.llistadelacompra.data.model.Member
+import org.insbaixcamp.llistadelacompra.data.model.Product
+import org.insbaixcamp.llistadelacompra.data.model.ShoppingList
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue

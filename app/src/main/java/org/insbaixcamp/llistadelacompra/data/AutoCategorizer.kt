@@ -1,5 +1,6 @@
-package com.example.llistacompra.data
+package org.insbaixcamp.llistadelacompra.data
 
+import org.insbaixcamp.llistadelacompra.data.model.Category
 import java.text.Normalizer
 
 /**
@@ -135,8 +136,8 @@ object AutoCategorizer {
      */
     fun guessCategoryIn(
         productName: String,
-        categories: List<com.example.llistacompra.data.model.Category>,
-    ): com.example.llistacompra.data.model.Category? {
+        categories: List<Category>,
+    ): Category? {
         val guessed = guessCategory(productName) ?: return null
         val guessedNorm = normalize(guessed)
         return categories.firstOrNull { normalize(it.name) == guessedNorm }
