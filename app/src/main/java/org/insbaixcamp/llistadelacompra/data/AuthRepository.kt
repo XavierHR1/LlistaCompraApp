@@ -2,6 +2,7 @@ package org.insbaixcamp.llistadelacompra.data
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
@@ -31,6 +32,17 @@ class AuthRepository {
             UserProfileChangeRequest.Builder().setDisplayName(name.trim()).build()
         ).await()
         upsertUser(user.uid, user.email ?: email.trim(), name.trim())
+    }
+
+    suspend fun signInWithGoogle(idToken: String): Result<Unit> = runCatching {
+        val credential = GoogleAuthProvider.getCredential(idToken, null)
+        val result = auth.signInWithCredential(credential).await()
+        val user = result.user ?: error("No s'ha pogut iniciar sessió amb Google.")
+        upsertUser(
+            uid = user.uid,
+            email = user.email.orEmpty(),
+            name = user.displayName ?: user.email?.substringBefore("@").orEmpty().ifBlank { "Usuari" }
+        )
     }
 
     private suspend fun upsertUser(uid: String, email: String, name: String) {

@@ -53,6 +53,21 @@ class AuthViewModel : ViewModel() {
         }
     }
 
+    fun signInWithGoogle(idToken: String) {
+        isLoading = true
+        error = null
+        viewModelScope.launch {
+            repo.signInWithGoogle(idToken)
+                .onSuccess { isLoggedIn = true }
+                .onFailure { error = it.localizedMessage ?: "Error d'inici de sessió amb Google." }
+            isLoading = false
+        }
+    }
+
+    fun showErrorMessage(message: String) {
+        error = message
+    }
+
     fun signOut() {
         repo.signOut()
         isLoggedIn = false
