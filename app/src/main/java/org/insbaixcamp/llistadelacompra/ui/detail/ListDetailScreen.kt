@@ -35,6 +35,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -304,7 +305,15 @@ fun ListDetailScreen(
         RenameDialog(
             current = list?.name.orEmpty(),
             onDismiss = { showRename = false },
-            onConfirm = { viewModel.renameList(it); showRename = false },
+            onConfirm = { newName, onResult ->
+                viewModel.renameList(newName) { err ->
+                    if (err != null) {
+                        onResult(err)
+                    } else {
+                        showRename = false
+                    }
+                }
+            },
         )
     }
 
@@ -454,22 +463,48 @@ private fun ProductRow(
 private fun RenameDialog(
     current: String,
     onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit,
+    onConfirm: (String, (String?) -> Unit) -> Unit,
 ) {
     var name by remember { mutableStateOf(current) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Renombrar la llista") },
         text = {
-            androidx.compose.material3.OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text("Nom de la llista") },
-                singleLine = true,
-            )
+            Column {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = {
+                        name = it
+                        errorMessage = null
+                    },
+                    label = { Text("Nom de la llista") },
+                    isError = errorMessage != null,
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                errorMessage?.let { err ->
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = err,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(name) }, enabled = name.isNotBlank()) {
+            TextButton(
+                onClick = {
+                    onConfirm(name) { err ->
+                        if (err != null) {
+                            errorMessage = err
+                        }
+                    }
+                },
+                enabled = name.isNotBlank(),
+            ) {
                 Text("Desar")
             }
         },

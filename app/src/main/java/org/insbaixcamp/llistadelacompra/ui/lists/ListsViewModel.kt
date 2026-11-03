@@ -24,21 +24,21 @@ class ListsViewModel : ViewModel() {
     var message by mutableStateOf<String?>(null)
         private set
 
-    fun createList(name: String, onCreated: (String) -> Unit) {
+    fun createList(name: String, onResult: (newId: String?, error: String?) -> Unit) {
         val trimmed = name.trim()
         if (trimmed.isBlank()) {
-            message = "Escriu un nom per a la llista."
+            onResult(null, "Escriu un nom per a la llista.")
             return
         }
         if (lists.value.any { it.name.trim().equals(trimmed, ignoreCase = true) }) {
-            message = "Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent."
+            onResult(null, "Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent.")
             return
         }
         isCreating = true
         viewModelScope.launch {
             runCatching { repo.createList(trimmed) }
-                .onSuccess { onCreated(it) }
-                .onFailure { message = it.localizedMessage ?: "No s'ha pogut crear la llista." }
+                .onSuccess { onResult(it, null) }
+                .onFailure { onResult(null, it.localizedMessage ?: "No s'ha pogut crear la llista.") }
             isCreating = false
         }
     }

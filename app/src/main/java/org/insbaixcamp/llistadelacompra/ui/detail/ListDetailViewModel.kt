@@ -44,12 +44,17 @@ class ListDetailViewModel(
         }
     }
 
-    fun renameList(name: String) {
-        if (name.isBlank()) {
-            message = "El nom de la llista no pot estar buit."
+    fun renameList(name: String, onResult: (String?) -> Unit) {
+        val trimmed = name.trim()
+        if (trimmed.isBlank()) {
+            onResult("El nom de la llista no pot estar buit.")
             return
         }
-        run { repo.renameList(listId, name) }
+        viewModelScope.launch {
+            runCatching { repo.renameList(listId, trimmed) }
+                .onSuccess { onResult(null) }
+                .onFailure { onResult(it.localizedMessage ?: "No s'ha pogut renombrar.") }
+        }
     }
 
     fun deleteList(onDone: () -> Unit) {

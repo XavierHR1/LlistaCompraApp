@@ -120,25 +120,53 @@ fun ListsScreen(
 
     if (showCreateDialog) {
         var name by remember { mutableStateOf("") }
+        var errorMessage by remember { mutableStateOf<String?>(null) }
+
         AlertDialog(
-            onDismissRequest = { showCreateDialog = false },
+            onDismissRequest = {
+                showCreateDialog = false
+                errorMessage = null
+            },
             title = { Text("Nova llista") },
             text = {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Nom de la llista") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Column {
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = {
+                            name = it
+                            errorMessage = null
+                        },
+                        label = { Text("Nom de la llista") },
+                        isError = errorMessage != null,
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    errorMessage?.let { err ->
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = err,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
             },
             confirmButton = {
                 TextButton(
                     enabled = !viewModel.isCreating,
                     onClick = {
-                        viewModel.createList(name) { newId ->
-                            showCreateDialog = false
-                            onOpenList(newId)
+                        val trimmed = name.trim()
+                        if (trimmed.isBlank()) {
+                            errorMessage = "Escriu un nom per a la llista."
+                            return@TextButton
+                        }
+                        viewModel.createList(trimmed) { newId, error ->
+                            if (error != null) {
+                                errorMessage = error
+                            } else if (newId != null) {
+                                showCreateDialog = false
+                                onOpenList(newId)
+                            }
                         }
                     },
                 ) {
