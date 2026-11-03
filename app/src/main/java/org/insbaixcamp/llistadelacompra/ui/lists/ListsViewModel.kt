@@ -25,13 +25,18 @@ class ListsViewModel : ViewModel() {
         private set
 
     fun createList(name: String, onCreated: (String) -> Unit) {
-        if (name.isBlank()) {
+        val trimmed = name.trim()
+        if (trimmed.isBlank()) {
             message = "Escriu un nom per a la llista."
+            return
+        }
+        if (lists.value.any { it.name.trim().equals(trimmed, ignoreCase = true) }) {
+            message = "Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent."
             return
         }
         isCreating = true
         viewModelScope.launch {
-            runCatching { repo.createList(name) }
+            runCatching { repo.createList(trimmed) }
                 .onSuccess { onCreated(it) }
                 .onFailure { message = it.localizedMessage ?: "No s'ha pogut crear la llista." }
             isCreating = false
@@ -39,12 +44,17 @@ class ListsViewModel : ViewModel() {
     }
 
     fun renameList(listId: String, name: String) {
-        if (name.isBlank()) {
+        val trimmed = name.trim()
+        if (trimmed.isBlank()) {
             message = "El nom no pot estar buit."
             return
         }
+        if (lists.value.any { it.id != listId && it.name.trim().equals(trimmed, ignoreCase = true) }) {
+            message = "Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent."
+            return
+        }
         viewModelScope.launch {
-            runCatching { repo.renameList(listId, name) }
+            runCatching { repo.renameList(listId, trimmed) }
                 .onFailure { message = it.localizedMessage ?: "No s'ha pogut renombrar." }
         }
     }

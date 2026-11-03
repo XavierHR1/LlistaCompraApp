@@ -66,11 +66,25 @@ class ListRepository {
     }
 
     suspend fun createList(name: String): String {
+        val trimmed = name.trim()
         val uid = currentUserId
+        if (uid.isBlank()) error("No s'ha iniciat sessió.")
+
+        val existing = listsCol
+            .whereArrayContains("memberIds", uid)
+            .get()
+            .await()
+            .documents
+            .map { it.toShoppingList() }
+
+        if (existing.any { it.name.trim().equals(trimmed, ignoreCase = true) }) {
+            error("Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent.")
+        }
+
         val email = currentUserEmail
         val ref = listsCol.document()
         val data = mapOf(
-            "name" to name.trim(),
+            "name" to trimmed,
             "ownerId" to uid,
             "memberIds" to listOf(uid),
             "createdAt" to System.currentTimeMillis(),
@@ -92,7 +106,22 @@ class ListRepository {
     }
 
     suspend fun renameList(listId: String, name: String) {
-        listDoc(listId).update("name", name.trim()).await()
+        val trimmed = name.trim()
+        val uid = currentUserId
+        if (uid.isBlank()) error("No s'ha iniciat sessió.")
+
+        val existing = listsCol
+            .whereArrayContains("memberIds", uid)
+            .get()
+            .await()
+            .documents
+            .map { it.toShoppingList() }
+
+        if (existing.any { it.id != listId && it.name.trim().equals(trimmed, ignoreCase = true) }) {
+            error("Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent.")
+        }
+
+        listDoc(listId).update("name", trimmed).await()
     }
 
     suspend fun deleteList(listId: String) {
