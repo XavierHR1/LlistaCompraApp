@@ -190,6 +190,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
                     val googleIdOption = GetGoogleIdOption.Builder()
                         .setFilterByAuthorizedAccounts(false)
                         .setServerClientId(webClientId)
+                        .setAutoSelectEnabled(false)
                         .build()
 
                     val request = GetCredentialRequest.Builder()
@@ -208,7 +209,12 @@ fun AuthScreen(viewModel: AuthViewModel) {
                             }
                         } catch (e: Exception) {
                             if (e !is GetCredentialCancellationException) {
-                                viewModel.showErrorMessage(e.localizedMessage ?: "Error d'inici de sessió amb Google.")
+                                val errorMsg = if (e.javaClass.simpleName.contains("NoCredentialsException")) {
+                                    "No hi ha cap compte de Google registrat al dispositiu. Afegeix un compte de Google des dels Ajustos del dispositiu > Comptes."
+                                } else {
+                                    e.localizedMessage ?: "Error d'inici de sessió amb Google."
+                                }
+                                viewModel.showErrorMessage(errorMsg)
                             }
                         }
                     }
