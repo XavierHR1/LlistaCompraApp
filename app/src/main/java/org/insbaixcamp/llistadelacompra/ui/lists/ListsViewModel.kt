@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import org.insbaixcamp.llistadelacompra.data.ListRepository
 import org.insbaixcamp.llistadelacompra.data.model.ShoppingList
+import org.insbaixcamp.llistadelacompra.data.model.hasDuplicateListName
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -30,7 +31,7 @@ class ListsViewModel : ViewModel() {
             onResult(null, "Escriu un nom per a la llista.")
             return
         }
-        if (lists.value.any { it.name.trim().equals(trimmed, ignoreCase = true) }) {
+        if (lists.value.hasDuplicateListName(trimmed)) {
             onResult(null, "Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent.")
             return
         }
@@ -49,7 +50,7 @@ class ListsViewModel : ViewModel() {
             message = "El nom no pot estar buit."
             return
         }
-        if (lists.value.any { it.id != listId && it.name.trim().equals(trimmed, ignoreCase = true) }) {
+        if (lists.value.hasDuplicateListName(trimmed, excludingListId = listId)) {
             message = "Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent."
             return
         }

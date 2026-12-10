@@ -4,6 +4,7 @@ import org.insbaixcamp.llistadelacompra.data.model.Category
 import org.insbaixcamp.llistadelacompra.data.model.Member
 import org.insbaixcamp.llistadelacompra.data.model.Product
 import org.insbaixcamp.llistadelacompra.data.model.ShoppingList
+import org.insbaixcamp.llistadelacompra.data.model.hasDuplicateListName
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
@@ -77,7 +78,7 @@ class ListRepository {
             .documents
             .map { it.toShoppingList() }
 
-        if (existing.any { it.name.trim().equals(trimmed, ignoreCase = true) }) {
+        if (existing.hasDuplicateListName(trimmed)) {
             error("Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent.")
         }
 
@@ -117,7 +118,7 @@ class ListRepository {
             .documents
             .map { it.toShoppingList() }
 
-        if (existing.any { it.id != listId && it.name.trim().equals(trimmed, ignoreCase = true) }) {
+        if (existing.hasDuplicateListName(trimmed, excludingListId = listId)) {
             error("Ja tens una llista anomenada \"$trimmed\". Tria un nom diferent.")
         }
 
